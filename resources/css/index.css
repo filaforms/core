@@ -1,0 +1,31 @@
+@import 'tailwindcss' source(none);
+
+/* Filament support (base styles, inputs, buttons, modals, etc.) */
+@import '../../vendor/filament/support/resources/css/index.css';
+
+/* Filament schemas (sections, wizard, tabs, form layout) */
+@import '../../vendor/filament/schemas/resources/css/index.css';
+
+/* Filament forms (all form field components) */
+@import '../../vendor/filament/forms/resources/css/index.css';
+
+/* Scan plugin source and views for utility class usage */
+@source '../../src';
+@source '../views';
+
+/* Dark mode variant matching Filament convention */
+@variant dark (&:where(.dark, .dark *));
+
+/* Font theme variables needed by Filament components */
+@theme inline {
+    --font-mono:
+        var(--mono-font-family), ui-monospace, SFMono-Regular, Menlo, Monaco,
+        Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --font-sans:
+        var(--font-family), ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-serif:
+        var(--serif-font-family), ui-serif, Georgia, Cambria, 'Times New Roman',
+        Times, serif;
+}

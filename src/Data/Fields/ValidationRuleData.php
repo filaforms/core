@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace FilaForms\Core\Data\Fields;
+
+use Spatie\LaravelData\Data;
+
+final class ValidationRuleData extends Data
+{
+    /**
+     * Create a new instance of the ValidationRuleData class.
+     *
+     * @param  string  $name  The name of the validation rule.
+     * @param  array<string, string>  $parameters  The parameters to be passed to the validation rule.
+     */
+    public function __construct(
+        public string $name,
+        public array $parameters = [],
+    ) {}
+}

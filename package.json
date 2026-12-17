@@ -1,0 +1,28 @@
+{
+    "name": "filaforms-core",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "npx concurrently --names \"CSS,JS\" --prefix-colors \"blue,green\" \"npm run dev:styles\" \"npm run dev:scripts\"",
+        "dev:styles": "npx postcss resources/css/index.css -o resources/dist/filaforms.css --config postcss.config.cjs --watch --env development",
+        "dev:scripts": "node bin/build.js --dev",
+        "build:styles": "npx postcss resources/css/index.css -o resources/dist/filaforms.css --config postcss.config.cjs --env production",
+        "build:scripts": "node bin/build.js",
+        "build": "npm run build:styles && npm run build:scripts"
+    },
+    "devDependencies": {
+        "@tailwindcss/postcss": "^4.1.10",
+        "concurrently": "^9.0.1",
+        "cssnano": "^6.0.1",
+        "esbuild": "^0.17.19",
+        "playwright": "^1.58.2",
+        "postcss": "^8.4.27",
+        "postcss-cli": "^10.1.0",
+        "postcss-nesting": "^13.0.0",
+        "postcss-prefix-selector": "^1.16.0",
+        "tailwindcss": "^4.1.10"
+    },
+    "dependencies": {
+        "@floating-ui/dom": "^1.7.5"
+    }
+}

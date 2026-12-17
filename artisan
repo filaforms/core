@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+define('LARAVEL_START', microtime(true));
+
+// Delegate to Orchestra Testbench's artisan for package development.
+require __DIR__.'/vendor/orchestra/testbench-core/laravel/bootstrap/autoload.php';
+
+/** @var \Illuminate\Foundation\Application $app */
+$app = require __DIR__.'/vendor/orchestra/testbench-core/laravel/bootstrap/app.php';
+
+$status = $app->handleCommand(new \Symfony\Component\Console\Input\ArgvInput);
+
+exit($status);

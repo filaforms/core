@@ -1,0 +1,20 @@
+parameters:
+    level: 6
+    paths:
+        - src
+    ignoreErrors:
+        -
+            message: '#Parameter \#1 \$view of (function view|method .*::view\(\)) expects view-string\|null, string given#'
+            reportUnmatched: false
+        -
+            message: '#Out of .* possible constant types, only .* actually have it#'
+            reportUnmatched: false
+        -
+            message: '#Property .+::\$view \(view-string\) does not accept default value of type string#'
+            reportUnmatched: false
+        -
+            identifier: missingType.iterableValue
+        -
+            identifier: missingType.generics
+        -
+            identifier: argument.templateType
